@@ -1,0 +1,86 @@
+{
+  "name": "code-ext-commands",
+  "displayName": "SF5 Commands",
+  "description": "Extensible command suite for Code - SF5 built on a modular command registry pattern.",
+  "version": "0.1.0",
+  "publisher": "sf5",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "multi-repo",
+    "pull",
+    "rebase",
+    "commands",
+    "code-sf5"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sf5Commands.git.pullAll",
+        "title": "Pull All Repos",
+        "category": "SF5 Commands"
+      },
+      {
+        "command": "sf5Commands.git.pullRebaseAll",
+        "title": "Pull (Rebase) All Repos",
+        "category": "SF5 Commands"
+      }
+    ],
+    "configuration": {
+      "title": "SF5 Commands",
+      "properties": {
+        "sf5Commands.git.concurrency": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Maximum number of repositories to process concurrently during multi-repo Git operations."
+        },
+        "sf5Commands.git.defaultRemote": {
+          "type": "string",
+          "default": "origin",
+          "description": "Preferred remote name when a repository has multiple remotes and no explicit remote prefix is provided."
+        },
+        "sf5Commands.git.createLocalBranchIfMissing": {
+          "type": "boolean",
+          "default": false,
+          "description": "When a remote branch (e.g. origin/<branch>) exists in a repo without a local tracking branch, automatically create the local tracking branch without switching HEAD."
+        },
+        "sf5Commands.git.autoStash": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --autostash when pulling or rebasing a repository's currently checked-out branch."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:manifest": "node scripts/verify-manifest.mjs",
+    "check": "pnpm run typecheck && pnpm run verify:manifest && pnpm run test && pnpm run build",
+    "package": "pnpm run build:prod && vsce package --no-dependencies --allow-missing-repository --out code-ext-commands.vsix",
+    "install:sf5": "node scripts/install-sf5.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.96.0",
+    "@vscode/vsce": "^3.3.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
