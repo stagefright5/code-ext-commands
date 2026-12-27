@@ -5,6 +5,14 @@
   "version": "0.1.0",
   "publisher": "sf5",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stagefright5/code-ext-commands.git"
+  },
+  "homepage": "https://github.com/stagefright5/code-ext-commands#readme",
+  "bugs": {
+    "url": "https://github.com/stagefright5/code-ext-commands/issues"
+  },
   "engines": {
     "vscode": "^1.96.0"
   },
@@ -72,7 +80,7 @@
     "test:watch": "vitest",
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "check": "pnpm run typecheck && pnpm run verify:manifest && pnpm run test && pnpm run build",
-    "package": "pnpm run build:prod && vsce package --no-dependencies --allow-missing-repository --out code-ext-commands.vsix",
+    "package": "pnpm run build:prod && vsce package --no-dependencies --out code-ext-commands.vsix",
     "install:sf5": "node scripts/install-sf5.mjs"
   },
   "devDependencies": {
